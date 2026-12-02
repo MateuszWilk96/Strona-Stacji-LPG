@@ -3,7 +3,7 @@
     {
       "id": 2,
       "name": "Gaz w butli 11KG Propan-Butan",
-      "price": 99,
+      "price": 105,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/butla-11kg.png",
       "active": true
@@ -11,7 +11,7 @@
     {
       "id": 0,
       "name": "Gaz w butli 10KG Propan",
-      "price": 109,
+      "price": 115,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/butla-11kg.png",
       "active": true
@@ -19,7 +19,7 @@
     {
       "id": 4,
       "name": "Gaz w butli 8KG Propan-Butan",
-      "price": 62,
+      "price": 67,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/butla-8kg.jpg",
       "active": true
@@ -27,7 +27,7 @@
     {
       "id": 5,
       "name": "Gaz w butli 5KG",
-      "price": 53,
+      "price": 58,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/Butla-5kg.jpg",
       "active": true
@@ -35,7 +35,7 @@
     {
       "id": 6,
       "name": "Gaz w butli 3KG",
-      "price": 45,
+      "price": 50,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/butla-3kg.jpg",
       "active": true
@@ -43,7 +43,7 @@
     {
       "id": 7,
       "name": "Gaz w butli 2KG",
-      "price": 40,
+      "price": 45,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/butla-2kg.jpg",
       "active": true
@@ -51,7 +51,7 @@
     {
       "id": 8,
       "name": "Gaz w butli 1KG",
-      "price": 27,
+      "price": 32,
       "desc": "Cena za wymianę lub napełnienie. Wymagana własna butla.",
       "image": "/butla-1kg.jpg",
       "active": true
