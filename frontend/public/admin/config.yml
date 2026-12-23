@@ -71,6 +71,30 @@ collections:
               - { label: "Numer (z kierunkowym, bez +, np. 48663887887)", name: number, widget: string, required: false }
               - { label: Wiadomość powitalna, name: message, widget: string, required: false }
 
+          - label: Pasek informacyjny pod górnym menu
+            name: infoBar
+            widget: object
+            required: false
+            fields:
+              - label: Strona ubezpieczeń
+                name: insurance
+                widget: object
+                required: false
+                fields:
+                  - { label: Pokaż pasek, name: enabled, widget: boolean, default: false, required: false }
+                  - { label: Treść, name: text, widget: string, required: false }
+                  - { label: "Adres linku (np. #kalkulator lub https://...)", name: linkUrl, widget: string, required: false }
+                  - { label: Tekst linku, name: linkLabel, widget: string, required: false }
+              - label: Strona stacji LPG
+                name: station
+                widget: object
+                required: false
+                fields:
+                  - { label: Pokaż pasek, name: enabled, widget: boolean, default: false, required: false }
+                  - { label: Treść, name: text, widget: string, required: false }
+                  - { label: "Adres linku (np. #kalkulator lub https://...)", name: linkUrl, widget: string, required: false }
+                  - { label: Tekst linku, name: linkLabel, widget: string, required: false }
+
           - label: LPG
             name: lpg
             widget: object

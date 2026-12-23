@@ -4,6 +4,7 @@ import landings, { landingLinks } from "../data/insuranceLandings";
 import { useSettings } from "../context/SettingsContext";
 import InsuranceLeadForm from "../components/insurance/InsuranceLeadForm";
 import PageMeta from "../components/PageMeta";
+import JsonLd, { agencySchema, faqSchema } from "../components/JsonLd";
 import SocialLinks, { whatsappUrl } from "../components/SocialLinks";
 
 const SITE_URL = "https://twojastrefa.com.pl";
@@ -24,6 +25,8 @@ export default function InsuranceLandingPage() {
         description={page.description}
         canonical={`${SITE_URL}/ubezpieczenia/${slug}`}
       />
+      <JsonLd id="agency" data={agencySchema(settings)} />
+      <JsonLd id="faq" data={faqSchema(page.faq)} />
 
       <section className="insurance-hero px-6 py-20 text-center text-white">
         <div className="container mx-auto">

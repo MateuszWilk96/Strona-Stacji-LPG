@@ -10,6 +10,7 @@ export const defaultSiteConfig = {
     youtube: "https://www.youtube.com/channel/UCAapbKPvsjqRdrvp2Gz-QwQ"
   },
   whatsapp: { number: "48663887887", message: "Dzień dobry, chciałbym/chciałabym zapytać o ubezpieczenie." },
+  infoBar: {"insurance": {"enabled": true, "text": "Porównujemy oferty wielu towarzystw w jednym miejscu • Podhalańska 25, Jastrzębie-Zdrój • 📞 663 887 887 / 663 886 886", "linkUrl": "/ubezpieczenia#kalkulator", "linkLabel": "Zapytaj o ofertę"}, "station": {"enabled": false, "text": "", "linkUrl": "", "linkLabel": ""}},
   lpg: { price: 3.09, priceUpdatedAt: "2026-07-15" },
   trailer: { upTo3h: 20, day: 50 },
   delivery: { enabled: true, price: 20, phone: "661880881" },
