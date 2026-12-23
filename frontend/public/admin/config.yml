@@ -58,7 +58,18 @@ collections:
             widget: object
             required: false
             fields:
-              - { label: Facebook, name: facebook, widget: string, required: false }
+              - { label: Facebook (stacja LPG), name: facebook, widget: string, required: false }
+              - { label: Facebook (ubezpieczenia), name: insuranceFacebook, widget: string, required: false }
+              - { label: Instagram, name: instagram, widget: string, required: false }
+              - { label: YouTube, name: youtube, widget: string, required: false }
+
+          - label: WhatsApp (ubezpieczenia)
+            name: whatsapp
+            widget: object
+            required: false
+            fields:
+              - { label: "Numer (z kierunkowym, bez +, np. 48663887887)", name: number, widget: string, required: false }
+              - { label: Wiadomość powitalna, name: message, widget: string, required: false }
 
           - label: LPG
             name: lpg

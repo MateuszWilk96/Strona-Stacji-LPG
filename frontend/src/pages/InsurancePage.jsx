@@ -8,6 +8,10 @@ import InsuranceCalculator from "../components/insurance/InsuranceCalculator";
 import InsuranceLeadForm from "../components/insurance/InsuranceLeadForm";
 import OcPromotion from "../components/OcPromotion";
 import InsuranceVideos from "../components/insurance/InsuranceVideos";
+import PageMeta from "../components/PageMeta";
+import SocialLinks, { whatsappUrl } from "../components/SocialLinks";
+import { Link } from "react-router-dom";
+import { landingLinks } from "../data/insuranceLandings";
 
 export default function InsurancePage() {
   const { settings } = useSettings();
@@ -19,6 +23,11 @@ export default function InsurancePage() {
 
   return (
     <div className="page-enter bg-gradient-to-b from-emerald-50 to-white text-slate-900">
+      <PageMeta
+        title="Twoja Strefa Ubezpieczeń – multiagencja ubezpieczeniowa Jastrzębie-Zdrój"
+        description="Multiagencja ubezpieczeniowa w Jastrzębiu-Zdroju: OC i AC, dom, życie, firma, rolne, podróże. Porównujemy oferty wielu towarzystw. Podhalańska 25, tel. 663 887 887."
+        canonical="https://twojastrefa.com.pl/ubezpieczenia"
+      />
       {/* Nagłówek strony */}
       <section className="insurance-hero px-6 py-24 text-center text-white">
         <div className="container mx-auto">
@@ -50,6 +59,17 @@ export default function InsurancePage() {
             >
               Zadzwoń do agenta
             </a>
+
+            {whatsappUrl(settings) && (
+              <a
+                href={whatsappUrl(settings)}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-full bg-[#25D366] px-6 py-3 font-bold text-white"
+              >
+                Napisz na WhatsApp
+              </a>
+            )}
           </div>
         </div>
       </section>
@@ -80,6 +100,18 @@ export default function InsurancePage() {
             >
               {item}
             </div>
+          ))}
+        </div>
+
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {landingLinks.map((link) => (
+            <Link
+              key={link.slug}
+              to={`/ubezpieczenia/${link.slug}`}
+              className="rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2 font-semibold text-emerald-900 hover:bg-emerald-100"
+            >
+              {link.label} – więcej informacji
+            </Link>
           ))}
         </div>
 
@@ -156,6 +188,21 @@ export default function InsurancePage() {
                 {settings.emails.insurance}
               </a>
             </p>
+
+            {whatsappUrl(settings) && (
+              <p className="mt-3">
+                WhatsApp:{" "}
+                <a href={whatsappUrl(settings)} target="_blank" rel="noreferrer" className="font-bold">
+                  {settings.phones.agent1}
+                </a>
+              </p>
+            )}
+
+            <SocialLinks
+              className="mt-5"
+              withLabels
+              linkClassName="rounded-full bg-white/10 px-4 py-2 font-semibold hover:bg-white/20"
+            />
           </div>
 
           <div>

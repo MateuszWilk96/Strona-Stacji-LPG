@@ -21,7 +21,14 @@
     "pakersi": "jastrzebiezdrojtwojastrefa@pakersi.pl"
   },
   "social": {
-    "facebook": "https://www.facebook.com/profile.php?id=61587924527989"
+    "facebook": "https://www.facebook.com/profile.php?id=61587924527989",
+    "insuranceFacebook": "https://www.facebook.com/profile.php?id=61594241783813",
+    "instagram": "https://www.instagram.com/twojastrefaubezpieczenjz/",
+    "youtube": "https://www.youtube.com/channel/UCAapbKPvsjqRdrvp2Gz-QwQ"
+  },
+  "whatsapp": {
+    "number": "48663887887",
+    "message": "Dzień dobry, chciałbym/chciałabym zapytać o ubezpieczenie."
   },
   "lpg": {
     "price": 3.99,
