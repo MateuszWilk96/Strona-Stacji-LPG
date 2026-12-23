@@ -9,6 +9,7 @@ import InsuranceLeadForm from "../components/insurance/InsuranceLeadForm";
 import OcPromotion from "../components/OcPromotion";
 import InsuranceVideos from "../components/insurance/InsuranceVideos";
 import PageMeta from "../components/PageMeta";
+import JsonLd, { agencySchema } from "../components/JsonLd";
 import SocialLinks, { whatsappUrl } from "../components/SocialLinks";
 import { Link } from "react-router-dom";
 import { landingLinks } from "../data/insuranceLandings";
@@ -28,6 +29,7 @@ export default function InsurancePage() {
         description="Multiagencja ubezpieczeniowa w Jastrzębiu-Zdroju: OC i AC, dom, życie, firma, rolne, podróże. Porównujemy oferty wielu towarzystw. Podhalańska 25, tel. 663 887 887."
         canonical="https://twojastrefa.com.pl/ubezpieczenia"
       />
+      <JsonLd id="agency" data={agencySchema(settings)} />
       {/* Nagłówek strony */}
       <section className="insurance-hero px-6 py-24 text-center text-white">
         <div className="container mx-auto">
@@ -84,33 +86,16 @@ export default function InsurancePage() {
         </h2>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            "OC i AC",
-            "Dom i mieszkanie",
-            "Życie i zdrowie",
-            "Firma",
-            "Rolne",
-            "Assistance",
-            "Podróżne",
-            "NNW",
-          ].map((item) => (
-            <div
-              key={item}
-              className="rounded-2xl border border-emerald-100 bg-white p-6 text-center font-bold shadow"
-            >
-              {item}
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          {landingLinks.map((link) => (
+          {landingLinks.map((item) => (
             <Link
-              key={link.slug}
-              to={`/ubezpieczenia/${link.slug}`}
-              className="rounded-full border border-emerald-200 bg-emerald-50 px-5 py-2 font-semibold text-emerald-900 hover:bg-emerald-100"
+              key={item.slug}
+              to={`/ubezpieczenia/${item.slug}`}
+              className="group rounded-2xl border border-emerald-100 bg-white p-6 text-center font-bold shadow transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-lg"
             >
-              {link.label} – więcej informacji
+              {item.label}
+              <span className="mt-1 block text-sm font-semibold text-emerald-700 group-hover:underline">
+                Dowiedz się więcej →
+              </span>
             </Link>
           ))}
         </div>
