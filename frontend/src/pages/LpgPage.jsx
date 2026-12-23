@@ -4,6 +4,7 @@ import ProductGrid from "../components/lpg/ProductGrid";
 import Cart from "../components/lpg/Cart";
 import OrderForm from "../components/lpg/OrderForm";
 import OcPromotion from "../components/OcPromotion";
+import PageMeta from "../components/PageMeta";
 
 export default function LpgPage() {
   const { settings, loading } = useSettings();
@@ -11,6 +12,11 @@ export default function LpgPage() {
 
   return (
     <div className="page-enter bg-blue-50 text-gray-900">
+      <PageMeta
+        title="Twoja Stacja LPG"
+        description="Twoja Stacja LPG i Twoja Strefa Ubezpieczeń w Jastrzębiu-Zdroju."
+        canonical="https://twojastrefa.com.pl/"
+      />
       <section className="relative h-64 w-full md:h-80 lg:h-96">
         <img
           src="/Header.webp"

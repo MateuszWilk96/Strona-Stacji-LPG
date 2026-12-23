@@ -7,6 +7,7 @@ const initialForm = {
   phone: "",
   email: "",
   registration: "",
+  policyEnd: "",
   notes: "",
   acceptContact: false,
   privacyAcknowledged: false,
@@ -192,6 +193,17 @@ export default function InsuranceLeadForm({
           placeholder="Numer rejestracyjny (opcjonalnie)"
           maxLength={30}
         />
+
+        <label className="md:col-span-2 grid gap-1 text-sm text-slate-300">
+          Kiedy kończy się obecna polisa? (opcjonalnie – przypomnimy i porównamy oferty przed odnowieniem)
+          <input
+            className="form-input text-slate-900"
+            name="policyEnd"
+            type="month"
+            value={form.policyEnd}
+            onChange={change}
+          />
+        </label>
 
         <textarea
           className="form-input text-slate-900 md:col-span-2"

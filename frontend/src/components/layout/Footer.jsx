@@ -1,4 +1,5 @@
 import { useSettings } from "../../context/SettingsContext";
+import SocialLinks, { whatsappUrl } from "../SocialLinks";
 
 function ExternalButton({ url, children }) {
   if (!url) {
@@ -34,6 +35,8 @@ export default function Footer() {
           <p><a href={`tel:+48${settings.phones.agent1}`}>Agent 1: {settings.phones.agent1}</a></p>
           <p><a href={`tel:+48${settings.phones.agent2}`}>Agent 2: {settings.phones.agent2}</a></p>
           <p className="break-words"><a href={`mailto:${settings.emails.insurance}`}>{settings.emails.insurance}</a></p>
+          {whatsappUrl(settings) && <p><a href={whatsappUrl(settings)} target="_blank" rel="noreferrer">WhatsApp: {settings.phones.agent1}</a></p>}
+          <SocialLinks className="mt-3" linkClassName="rounded-full bg-slate-800 p-2 hover:bg-emerald-700" />
         </div>
 
         <div>
