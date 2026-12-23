@@ -40,7 +40,38 @@
     "sun": ""
   },
   "closedOnPublicHolidays": true,
-  "specialDays": [],
+  "specialDays": [
+    {
+      "date": "2026-12-24",
+      "hours": "",
+      "note": "Wigilia – nieczynne"
+    },
+    {
+      "date": "2026-12-25",
+      "hours": "",
+      "note": "Boże Narodzenie – nieczynne"
+    },
+    {
+      "date": "2026-12-26",
+      "hours": "",
+      "note": "Boże Narodzenie – nieczynne"
+    },
+    {
+      "date": "2026-12-27",
+      "hours": "",
+      "note": "nieczynne"
+    },
+    {
+      "date": "2026-12-31",
+      "hours": "08:00-17:00",
+      "note": "Sylwester – pracujemy normalnie"
+    },
+    {
+      "date": "2027-01-02",
+      "hours": "08:00-15:00",
+      "note": "sobota – pracujemy do 15:00"
+    }
+  ],
   "chat": {
     "enabled": true
   },
