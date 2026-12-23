@@ -71,6 +71,38 @@ collections:
               - { label: "Numer (z kierunkowym, bez +, np. 48663887887)", name: number, widget: string, required: false }
               - { label: Wiadomość powitalna, name: message, widget: string, required: false }
 
+          - label: Godziny otwarcia agencji (format 08:00-17:00, puste = zamknięte)
+            name: openingHours
+            widget: object
+            required: false
+            fields:
+              - { label: Poniedziałek, name: mon, widget: string, required: false }
+              - { label: Wtorek, name: tue, widget: string, required: false }
+              - { label: Środa, name: wed, widget: string, required: false }
+              - { label: Czwartek, name: thu, widget: string, required: false }
+              - { label: Piątek, name: fri, widget: string, required: false }
+              - { label: Sobota, name: sat, widget: string, required: false }
+              - { label: Niedziela, name: sun, widget: string, required: false }
+
+          - { label: "Zamknięte w święta ustawowe", name: closedOnPublicHolidays, widget: boolean, default: true, required: false }
+
+          - label: Dni specjalne (święta, urlopy, skrócone godziny)
+            name: specialDays
+            widget: list
+            required: false
+            summary: "{{fields.date}} – {{fields.hours}} {{fields.note}}"
+            fields:
+              - { label: Data, name: date, widget: datetime, date_format: YYYY-MM-DD, time_format: false, format: YYYY-MM-DD }
+              - { label: "Godziny (np. 08:00-12:00, puste = zamknięte)", name: hours, widget: string, required: false }
+              - { label: Opis, name: note, widget: string, required: false }
+
+          - label: Asystent AI (czat)
+            name: chat
+            widget: object
+            required: false
+            fields:
+              - { label: Włącz czat na stronie ubezpieczeń, name: enabled, widget: boolean, default: true, required: false }
+
           - label: Pasek informacyjny pod górnym menu
             name: infoBar
             widget: object
