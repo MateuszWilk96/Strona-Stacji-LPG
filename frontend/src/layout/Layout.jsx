@@ -3,6 +3,7 @@ import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import FloatingContact from "../components/insurance/FloatingContact";
 import InfoBar from "../components/layout/InfoBar";
+import ChatWidget from "../components/insurance/ChatWidget";
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -15,6 +16,7 @@ export default function Layout() {
       <main><Outlet /></main>
       <Footer />
       {insurance && <FloatingContact />}
+      {insurance && <ChatWidget />}
     </div>
   );
 }

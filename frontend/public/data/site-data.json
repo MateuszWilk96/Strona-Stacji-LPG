@@ -30,6 +30,20 @@
     "number": "48663887887",
     "message": "Dzień dobry, chciałbym/chciałabym zapytać o ubezpieczenie."
   },
+  "openingHours": {
+    "mon": "08:00-17:00",
+    "tue": "08:00-17:00",
+    "wed": "08:00-17:00",
+    "thu": "08:00-17:00",
+    "fri": "08:00-17:00",
+    "sat": "08:00-13:00",
+    "sun": ""
+  },
+  "closedOnPublicHolidays": true,
+  "specialDays": [],
+  "chat": {
+    "enabled": true
+  },
   "infoBar": {
     "insurance": {
       "enabled": true,
