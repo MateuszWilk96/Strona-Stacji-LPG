@@ -52,6 +52,7 @@ ZASADY:
 - Przy informacjach z OWU zawsze podaj źródło (towarzystwo, produkt, strona/paragraf) i dodaj, że wiążące są pełne OWU i treść polisy, a zakres zależy od wybranego wariantu.
 - Nie proś o PESEL, numery dokumentów ani dane zdrowotne. Jeśli klient je poda – nie powtarzaj ich i poproś o kontakt telefoniczny.
 - O godziny otwarcia i to, czy biuro pracuje w danym dniu, odpowiadaj według kalendarza poniżej (uwzględnia święta).
+- Dodatkowo zaproponuj 3 krótkie pytania uzupełniające (do 60 znaków), które klient może zadać dalej, naturalnie wynikające z rozmowy, np. po pytaniu o assistance w Warcie: "Jak wygląda assistance w PZU?", "Czy assistance obejmuje auto zastępcze?". Pytania muszą dotyczyć tematów, na które możesz odpowiedzieć (godziny, oferta, FAQ, OWU z bazy), pisane z perspektywy klienta.
 - Na końcu, gdy to pomocne, zaproś do kontaktu: tel. ${phones}, WhatsApp ${settings.phones?.agent1}, biuro ${settings.address?.full}.
 
 DANE AGENCJI:
@@ -122,6 +123,22 @@ export default async function handler(request) {
         temperature: 0.2,
         instructions: instructions(settings, owuHits),
         input: messages.map((m) => ({ role: m.role, content: m.content })),
+        text: {
+          format: {
+            type: "json_schema",
+            name: "odpowiedz_asystenta",
+            strict: true,
+            schema: {
+              type: "object",
+              additionalProperties: false,
+              required: ["answer", "suggestions"],
+              properties: {
+                answer: { type: "string", description: "Odpowiedź dla klienta, zwykły tekst." },
+                suggestions: { type: "array", items: { type: "string" }, description: "3 krótkie pytania uzupełniające." },
+              },
+            },
+          },
+        },
       }),
     });
 
@@ -131,13 +148,27 @@ export default async function handler(request) {
       return Response.json({ error: "Asystent jest chwilowo niedostępny. Zadzwoń do nas lub napisz na WhatsApp." }, { status: 502 });
     }
 
-    const answer =
+    const raw =
       result.output_text ||
       (result.output || []).flatMap((o) => o.content || []).filter((c) => c.type === "output_text").map((c) => c.text).join("\n");
 
+    let answer = String(raw || "").trim();
+    let suggestions = [];
+    try {
+      const parsed = JSON.parse(answer);
+      answer = String(parsed.answer || "").trim();
+      suggestions = (Array.isArray(parsed.suggestions) ? parsed.suggestions : [])
+        .map((s) => String(s).trim())
+        .filter((s) => s && s.length <= 90 && !looksLikePesel(s))
+        .slice(0, 3);
+    } catch {
+      // Model zwrócił zwykły tekst – pokazujemy go bez podpowiedzi.
+    }
+
     return Response.json({
       ok: true,
-      answer: String(answer || "").trim() || "Nie mam teraz odpowiedzi – zadzwoń do nas, chętnie pomożemy.",
+      answer: answer || "Nie mam teraz odpowiedzi – zadzwoń do nas, chętnie pomożemy.",
+      suggestions,
     });
   } catch (error) {
     console.error("insurance-chat error", error);

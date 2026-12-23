@@ -24,6 +24,7 @@ export default function ChatWidget() {
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  const [followUps, setFollowUps] = useState(SUGGESTIONS);
   const endRef = useRef(null);
 
   useEffect(() => {
@@ -45,6 +46,7 @@ export default function ChatWidget() {
     setMessages(next);
     setInput("");
     setError("");
+    setFollowUps([]);
     setSending(true);
 
     try {
@@ -56,6 +58,7 @@ export default function ChatWidget() {
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error(result.error || "Asystent jest chwilowo niedostępny.");
       setMessages([...next, { role: "assistant", content: result.answer }]);
+      setFollowUps(Array.isArray(result.suggestions) ? result.suggestions.slice(0, 3) : []);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -92,9 +95,9 @@ export default function ChatWidget() {
               </p>
             ))}
 
-            {messages.length === 1 && (
-              <div className="flex flex-wrap gap-2">
-                {SUGGESTIONS.map((s) => (
+            {!sending && followUps.length > 0 && (
+              <div className="flex flex-wrap gap-2" aria-label="Szybkie pytania">
+                {followUps.map((s) => (
                   <button key={s} type="button" onClick={() => send(s)} className="rounded-full border border-emerald-200 bg-white px-3 py-1 text-left text-emerald-900 hover:bg-emerald-50">
                     {s}
                   </button>
